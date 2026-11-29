@@ -115,7 +115,16 @@ async function main(){
   await run("openSettingsModal()");
   for(const [tab,selectors] of [['general',['#text-size-select']],['security',['#auto-lock-select','#clipboard-clear-select']],['browsers',[]],['organization',['#settings-active-group-select']],['data',['#auto-backup-keep']],['about',[]]]){
     await click(`[data-settings-tab="${tab}"]`);await sweep(`settings-${tab}`,selectors);
-    if(tab==='general'||tab==='organization'){
+    if(tab==='organization'){
+      const headers=await run("Array.from(document.querySelectorAll('.organization-section-title'),e=>e.textContent)");
+      assert.deepEqual(headers,['Groups','Categories']);
+      for(const selector of ['#settings-manage-groups-btn','#settings-manage-categories-btn']){
+        const fits=await run(`(()=>{const b=document.querySelector('${selector}').getBoundingClientRect(),p=document.querySelector('${selector}').parentElement.getBoundingClientRect();return b.left>=p.left&&b.right<=p.right+1})()`);
+        assert(fits,'Organization management action stays within its row');
+      }
+      fs.writeFileSync(path.join(root,'spacing-organization.png'),(await win.webContents.capturePage()).toPNG());
+    }
+    if(tab==='general'){
       const selector=tab==='general'?'#getting-started-restart':'#settings-manage-groups-btn';
       const spacing=await run(`(()=>{const b=document.querySelector('${selector}'),row=b.parentElement,previous=row.previousElementSibling;return {above:row.getBoundingClientRect().top-previous.getBoundingClientRect().bottom,height:b.getBoundingClientRect().height,below:row.nextElementSibling?row.nextElementSibling.getBoundingClientRect().top-b.getBoundingClientRect().bottom:null}})()`);
       assert(spacing.above>=15,`${tab}: space above action row ${JSON.stringify(spacing)}`);

@@ -3561,46 +3561,42 @@ async function openSettingsModal({ isCancelled = () => false } = {}) {
         </div>
         <div class="settings-panel" role="tabpanel" id="settings-panel-organization" aria-labelledby="settings-tab-organization" tabindex="0" hidden>
           <div class="settings-panel-heading"><h3>Organization</h3><p>Keep your logins easy to find.</p></div>
-        <section class="settings-section">
-          <h3 class="settings-section-title">Categories</h3>
-          <p class="settings-section-hint">
-            Add, rename, or delete the categories used to organize your logins.
-          </p>
-          <div class="settings-action-row">
-            <button class="secondary-button settings-action-btn" type="button" id="settings-manage-categories-btn">
-              ${renderManageCategoriesIcon()} <span>Manage Categories</span>
-            </button>
-          </div>
-        </section>
-        <section class="settings-section">
-          <h3 class="settings-section-title">Groups</h3>
-          <p class="settings-section-hint">
-            Group logins however is useful to you. Lock the vault to one group
-            and logins for every other group are hidden from the list entirely
-            — useful if a time tracker or screenshot tool might capture your screen.
-          </p>
-          <div class="settings-row">
-            <div class="settings-row-label">
-              <span class="settings-row-name">Active Group</span>
-              <span class="settings-row-hint" id="active-group-status-hint">Loading...</span>
+          <section class="settings-section">
+            <div class="organization-section-header">
+              <div class="settings-row-label">
+                <h3 class="organization-section-title">Groups</h3>
+                <p class="settings-section-hint">Choose which logins appear.</p>
+              </div>
+              <button class="secondary-button settings-action-btn" type="button" id="settings-manage-groups-btn">
+                ${renderManageCategoriesIcon()} <span>Manage Groups</span>
+              </button>
             </div>
-            <div class="settings-row-control settings-backup-folder-control">
-              <select class="settings-input" id="settings-active-group-select">
-                <option value="">All (no lock)</option>
-              </select>
-              <div class="settings-backup-folder-btns">
+            <div class="settings-row organization-active-row">
+              <div class="settings-row-label">
+                <label class="settings-row-name" for="settings-active-group-select">Active Group</label>
+                <span class="settings-row-hint" id="active-group-status-hint">Loading...</span>
+              </div>
+              <div class="settings-row-control organization-group-controls">
+                <select class="settings-input" id="settings-active-group-select" aria-describedby="active-group-status-hint">
+                  <option value="">All (no lock)</option>
+                </select>
                 <button class="primary-button settings-action-btn" type="button" id="settings-apply-active-group-btn">
                   ${renderShieldIcon()} <span>Apply</span>
                 </button>
               </div>
             </div>
-          </div>
-          <div class="settings-action-row">
-            <button class="secondary-button settings-action-btn" type="button" id="settings-manage-groups-btn">
-              ${renderManageCategoriesIcon()} <span>Manage Groups</span>
-            </button>
-          </div>
-        </section>
+          </section>
+          <section class="settings-section">
+            <div class="organization-section-header">
+              <div class="settings-row-label">
+                <h3 class="organization-section-title">Categories</h3>
+                <p class="settings-section-hint">Organize your logins by type.</p>
+              </div>
+              <button class="secondary-button settings-action-btn" type="button" id="settings-manage-categories-btn">
+                ${renderManageCategoriesIcon()} <span>Manage Categories</span>
+              </button>
+            </div>
+          </section>
         </div>
         <div class="settings-panel" role="tabpanel" id="settings-panel-data" aria-labelledby="settings-tab-data" tabindex="0" hidden>
           <div class="settings-panel-heading"><h3>Backup &amp; Data</h3><p>Back up, import and export your vault.</p></div>

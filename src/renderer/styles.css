@@ -3761,6 +3761,15 @@ button.dashboard-icon-button:focus-visible,
 .settings-panel .settings-row { gap: 18px; }
 .settings-panel .settings-row-label { min-width: 0; }
 .settings-panel .settings-row-control { max-width: 100%; }
+.organization-section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px; }
+.organization-section-header .settings-row-label { flex: 1 1 180px; }
+.organization-section-title { margin: 0 0 5px; font-size: 0.95rem; color: var(--text); }
+.organization-section-header .settings-section-hint { margin: 0; }
+.organization-section-header > button { margin-left: auto; }
+.settings-panel .organization-active-row { align-items: center; flex-wrap: wrap; padding-top: 20px; padding-bottom: 0; }
+.organization-active-row .settings-row-label { flex: 1 1 180px; }
+.organization-group-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-left: auto; }
+.organization-group-controls #settings-active-group-select { width: 200px; min-height: 40px; max-width: 100%; }
 .settings-browser-status { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 22px; background: var(--panel-muted); border-radius: 8px; }
 .settings-browser-status > svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); }
 .settings-browser-status h4 { margin: 0 0 4px; font-size: .9rem; }
