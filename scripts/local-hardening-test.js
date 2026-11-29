@@ -23,6 +23,7 @@ function pauseIO(method, predicate, after = false) {
 
 async function main() {
   const root = await fs.mkdtemp(path.join(testTempRoot(), "local-hardening-"));
+  console.log(`Synthetic hardening workspace: ${root}`);
   const store = createVaultStore(root), db = path.join(root, "vault/vault-data.slv"), auth = path.join(root, "vault/vault-auth.json");
   await store.createVault({ masterPassword: pw, confirmPassword: pw });
   const data = { websiteName: "Dummy login", websiteUrl: "https://hardening.test", username: "dummy", password: "Dummy-secret-original" };
@@ -91,6 +92,27 @@ async function main() {
   try { await assert.rejects(empty.restoreEncryptedBackup(backupPath, next), /simulated/); }
   finally { fs.rename = rename; }
   assert.equal((await empty.getState()).hasVault, false); assert.equal((await empty.getState()).databaseReady, false);
+
+  // A failure replacing auth after the new database was written must restore
+  // BOTH files of an existing vault, not just handle an empty installation.
+  fs.rename = async (from, to) => { if (to === auth) throw Error("synthetic existing auth write failure"); return rename(from, to); };
+  try { await assert.rejects(store.restoreEncryptedBackup(backupPath, next), /synthetic existing/); }
+  finally { fs.rename = rename; }
+  assert.equal(await fs.readFile(db, "utf8"), currentDb);
+  assert.equal(await fs.readFile(auth, "utf8"), currentAuth);
+  assert.equal(store.isUnlocked(), false, "failed replacement stays locked");
+  await store.unlockVault({ masterPassword: pw });
+  assert.equal((await store.getCredential(id)).password, "Dummy-secret-after-rekey");
+
+  // Locking while pre-restore copies are being prepared cancels before commit.
+  gate = pauseIO("copyFile", (from, to) => from === auth && to === auth + ".pre-restore.bak", true);
+  const cancelledRestore = settle(store.restoreEncryptedBackup(backupPath, next));
+  await gate.reached; store.lockVault(); gate.restore();
+  assert.equal((await cancelledRestore).ok, false);
+  assert.equal(await fs.readFile(db, "utf8"), currentDb);
+  assert.equal(await fs.readFile(auth, "utf8"), currentAuth);
+  assert.equal(store.isUnlocked(), false);
+  console.log("PASS existing-vault rollback and pre-commit restore cancellation preserve both original files");
 
   // Simulate a crash during restore: new DB, old auth, verified old pair backups.
   await fs.copyFile(auth, auth + ".pre-restore.bak"); await fs.copyFile(db, db + ".pre-restore.bak");
