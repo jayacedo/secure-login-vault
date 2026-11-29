@@ -6258,14 +6258,21 @@ function openAboutModal() {
           ${renderBrandMark("about-brand")}
         </div>
         <h3 class="about-app-name">${escapeHtml(getBrandName())}</h3>
+        <p class="about-product">Powered by Secure Login Vault</p>
         <p class="about-version">Loading version…</p>
-        <div class="about-divider"></div>
-        <dl class="about-info">
-          <div>
-            <dt>Author</dt>
-            <dd>YajAce</dd>
-          </div>
-        </dl>
+        <div class="about-purpose">
+          <h4>Your logins and notes. Your own space.</h4>
+          <p>A local-first vault for managing logins, authenticator codes, client details and private notes.</p>
+        </div>
+        <p class="about-credit">Created by <strong>YajAce</strong><span>Developed with AI assistance</span></p>
+        <div class="about-links">
+          <button class="secondary-button" type="button" id="about-help-btn">Help &amp; setup</button>
+          <button class="secondary-button" type="button" id="about-license-btn" aria-expanded="false" aria-controls="about-license-summary">License</button>
+        </div>
+        <div class="about-license" id="about-license-summary" hidden>
+          <strong>SLV Free-Use License</strong>
+          <p>Official, unmodified releases are free for personal and internal organizational use. This is a limited free-use license, not an open-source license. Third-party components retain their own licenses. See LICENSE.md supplied with the app for the full terms.</p>
+        </div>
       </div>
       <div class="modal-footer">
         <button class="secondary-button" type="button" id="about-done-btn">Close</button>
@@ -6275,6 +6282,15 @@ function openAboutModal() {
   overlay.classList.add("is-open");
   overlay.querySelector("#about-close-btn").addEventListener("click", closeAboutModal);
   overlay.querySelector("#about-done-btn").addEventListener("click", closeAboutModal);
+  overlay.querySelector("#about-help-btn").addEventListener("click", () => {
+    closeAboutModal();
+    openHelpModal();
+  });
+  overlay.querySelector("#about-license-btn").addEventListener("click", event => {
+    const summary = overlay.querySelector("#about-license-summary");
+    summary.hidden = !summary.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!summary.hidden));
+  });
   const versionLabel = overlay.querySelector(".about-version");
   window.secureLoginVault.settings.getAppInfo().then(response => {
     versionLabel.textContent = response.ok ? `Version ${response.result.version}` : "Version unavailable";
