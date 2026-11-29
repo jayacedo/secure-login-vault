@@ -2,6 +2,8 @@
 
 **Source 1.0.82:** Settings password confirmation now shares the persisted unlock/export cooldown. Changing the master password, editing its hint and generating a recovery key cannot bypass the shared guessing budget. See the [focused access-control review](docs/access-control-review.md). Built unpacked; the latest local installer remains 1.0.81.
 
+The [dependency and packaging review](docs/dependency-packaging-review.md) records compatible security updates, passing synthetic checks and the remaining moderate build-tool advisory. Production-only npm audit reports zero vulnerabilities as of 2026-11-29.
+
 **Desktop 1.0.81:** Text actions now share a 40px minimum height, consistent padding and typography. Settings action rows have breathing room; bulk selection, Vault Health and Recently Deleted use balanced controls and footer gaps. Synthetic resize checks cover the flagged areas, Settings, Activity History, Login/Client forms and Notes. Included in the verified 1.0.81 installer for local testing only.
 
 **Desktop 1.0.80:** Notes uses balanced pagination buttons and a fixed Cancel/Save footer while editing. Text actions across the app now have consistent default padding, including history and recovery actions. Synthetic layout checks cover Notes, the dashboard, Settings, Activity History and Login/Client forms. Included in the verified 1.0.80 installer for local testing only.
