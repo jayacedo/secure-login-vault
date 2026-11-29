@@ -59,6 +59,29 @@ approved files as well as allowlist additions. Do not put secrets in source code
 The checks do not inspect the real vault to compare account values. They do not
 scan Git history, validate licensing or prove the application is free of bugs.
 
+## Local 1.0.83 installer
+
+Built on 2026-11-29 with `npm.cmd run dist -- --publish never` for local testing only.
+No installer or application was launched, installed or published. No real vault,
+account, note, backup, browser profile or clipboard was accessed.
+
+- Setup: `release/Secure Login Vault Setup 1.0.83.exe` (126,057,481 bytes).
+- SHA-256: `119a202bcfdd3462665ad045eb1822d25433c3fd8c60bd8b1d84b0586789997f`.
+- Source/resource, packaged app and final Setup privacy gates passed: 130 outer
+  payload files and 370 files inside `app.asar` in the final Setup extraction.
+- Bundled Firefox 0.6.6 source and pinned-XPI hash checks passed.
+- Extracted Electron fuse checks passed. RunAsNode remains enabled for the native
+  helper; Node options and inspector CLI arguments are disabled, embedded ASAR
+  integrity and ASAR-only loading enabled.
+- About branding and control smoke checks and syntax checks passed before packaging.
+  This update changes the About presentation, description, creator credit and help/license controls.
+- Portable: `release/Secure Login Vault 1.0.83.exe` (113,027,107 bytes). It shares the approved app;
+  final EXE extraction verification applies specifically to Setup.
+
+The installer remains unsigned. The moderate build-tool advisory documented in
+the [dependency review](dependency-packaging-review.md) remains open. Superseded
+1.0.82 package files were removed only after successful completion.
+
 ## Local 1.0.82 installer
 
 Built on 2026-11-29 with `npm.cmd run dist -- --publish never` for local testing only.

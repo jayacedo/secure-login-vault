@@ -1,6 +1,6 @@
 # Secure Login Vault
 
-**Source 1.0.83:** About now introduces the app, preserves custom branding and credits “Created by YajAce · Developed with AI assistance.” Help & setup and a license summary are available from the dialog. Built unpacked; the latest local installer remains 1.0.82.
+**Desktop 1.0.83:** About now introduces the app, preserves custom branding and credits “Created by YajAce · Developed with AI assistance.” Help & setup and a license summary are available from the dialog. Included in the verified 1.0.83 installer for local testing only.
 
 **Desktop 1.0.82:** Settings password confirmation now shares the persisted unlock/export cooldown. Changing the master password, editing its hint and generating a recovery key cannot bypass the shared guessing budget. See the [focused access-control review](docs/access-control-review.md). Included in the verified 1.0.82 installer for local testing only.
 
