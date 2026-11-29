@@ -59,6 +59,22 @@ async function main() {
     await store.unlockVault({ masterPassword: password });
     assert.deepEqual(await state(), { version: 1, failures: 0, retryAt: 0 });
     assert.equal((await store.getAllCredentials()).length, 1);
+    // Settings reauthentication shares the unlock/export cooldown. Switching
+    // actions must not give a caller another password-guessing budget.
+    await assert.rejects(store.setPasswordHint({ currentPassword: 'wrong', hint: 'Synthetic hint' }), /incorrect/);
+    await assert.rejects(store.createRecoveryKey({ currentPassword: 'wrong' }), /incorrect/);
+    await assert.rejects(store.changeMasterPassword({ currentPassword: 'wrong', newPassword: password, confirmPassword: password }), /incorrect/);
+    const checksBeforeCooldown = comparisons;
+    await assert.rejects(store.verifyExportPassword({ masterPassword: password }), /Too many password attempts/);
+    await assert.rejects(store.setPasswordHint({ currentPassword: password, hint: '' }), /Too many password attempts/);
+    await assert.rejects(store.createRecoveryKey({ currentPassword: password }), /Too many password attempts/);
+    await assert.rejects(store.changeMasterPassword({ currentPassword: password, newPassword: password, confirmPassword: password }), /Too many password attempts/);
+    assert.equal(comparisons, checksBeforeCooldown, 'blocked settings actions do not verify passwords');
+    time = (await state()).retryAt;
+    await store.verifyExportPassword({ masterPassword: password });
+    assert.equal((await state()).failures, 0, 'successful reauthentication resets the shared budget');
+    assert.deepEqual(await fs.readFile(authPath), authBefore, 'failed settings guesses do not modify auth');
+    assert.deepEqual(await fs.readFile(dbPath), dbBefore, 'failed settings guesses do not modify entries');
     store.lockVault(); comparisons = 0;
     const queued = await Promise.allSettled(Array.from({ length: 12 }, () => store.unlockVault({ masterPassword: 'wrong synthetic password' })));
     assert.ok(queued.every(result => result.status === 'rejected'));

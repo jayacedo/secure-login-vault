@@ -243,16 +243,23 @@ function createVaultStore(basePath, { now = Date.now } = {}) {
     return reserved;
   }
 
+  // All current-password checks share the persisted guessing budget, including
+  // settings actions on an already unlocked vault.
+  async function verifySessionPassword(record, password, message) {
+    await reserveUnlockAttempt();
+    const key = await verifyMasterPassword(record, password, message);
+    try {
+      assertVaultOperationActive();
+      await saveUnlockProtection({ version: 1, failures: 0, retryAt: 0 });
+    } finally { key.fill(0); }
+  }
+
   async function verifyExportPassword({ masterPassword } = {}) {
     ensureUnlocked();
     const password = normalizePassword(masterPassword);
     if (!password) throw createPublicError("Enter the master password.");
     const record = await readAuthRecord();
-    await reserveUnlockAttempt();
-    const key = await verifyMasterPassword(record, password, "Master password is incorrect.");
-    key.fill(0);
-    assertVaultOperationActive();
-    await saveUnlockProtection({ version: 1, failures: 0, retryAt: 0 });
+    await verifySessionPassword(record, password, "Master password is incorrect.");
     return { verified: true };
   }
 
@@ -537,7 +544,7 @@ function createVaultStore(basePath, { now = Date.now } = {}) {
     if (!normalizedCurrent) throw createPublicError("Enter your current master password.");
 
     const authRecord = await readAuthRecord();
-    (await verifyMasterPassword(authRecord, normalizedCurrent, "Current master password is incorrect.")).fill(0);
+    await verifySessionPassword(authRecord, normalizedCurrent, "Current master password is incorrect.");
 
     validateNewPassword(normalizedNew, normalizedConfirm);
     // The old hint describes the old password, so it is replaced by the one
@@ -615,7 +622,7 @@ function createVaultStore(basePath, { now = Date.now } = {}) {
     if (!normalizedCurrent) throw createPublicError("Enter your current master password.");
 
     const authRecord = await readAuthRecord();
-    (await verifyMasterPassword(authRecord, normalizedCurrent, "Current master password is incorrect.")).fill(0);
+    await verifySessionPassword(authRecord, normalizedCurrent, "Current master password is incorrect.");
 
     const newHint = normalizePasswordHint(hint, normalizedCurrent);
     const updated = { ...authRecord, updatedAt: new Date().toISOString() };
@@ -639,7 +646,7 @@ function createVaultStore(basePath, { now = Date.now } = {}) {
     if (!normalizedCurrent) throw createPublicError("Enter your current master password.");
 
     const authRecord = await readAuthRecord();
-    (await verifyMasterPassword(authRecord, normalizedCurrent, "Current master password is incorrect.")).fill(0);
+    await verifySessionPassword(authRecord, normalizedCurrent, "Current master password is incorrect.");
 
     const recovery = generateRecoveryKey();
     const recoverySalt = crypto.randomBytes(32);
