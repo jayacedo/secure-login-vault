@@ -1,6 +1,6 @@
 # Dependency and packaging review
 
-Reviewed 2026-11-29 for source 1.0.82. Latest installer remains 1.0.81; this review creates no installer or public release.
+Reviewed 2026-11-29 for source 1.0.82. The review initially built unpacked only. A subsequent user-requested local 1.0.82 installer passed the gates; see the [packaging record](package-privacy.md#local-1082-installer). Nothing was published.
 
 ## Scope and privacy
 

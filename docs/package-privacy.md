@@ -59,6 +59,32 @@ approved files as well as allowlist additions. Do not put secrets in source code
 The checks do not inspect the real vault to compare account values. They do not
 scan Git history, validate licensing or prove the application is free of bugs.
 
+## Local 1.0.82 installer
+
+Built on 2026-11-29 with `npm.cmd run dist -- --publish never` for local testing only.
+Neither installer nor app was executed, installed or published. No real vault,
+account, note, backup, personal browser profile or clipboard was accessed.
+
+- Setup: `release/Secure Login Vault Setup 1.0.82.exe` (126,056,888 bytes).
+- SHA-256: `b422ec61d6f582c803f832394bf7386adc9c818c36d7dc20310bf942730dde4e`.
+- Source/resource and packaged app allowlist gates passed. Final Setup extraction
+  passed with 130 outer payload files and 370 files inside `app.asar`.
+- Bundled Firefox 0.6.6 source comparison and pinned-XPI hash checks passed,
+  including the extracted installer copy.
+- Extracted Electron fuse checks passed: Node options and inspector CLI flags
+  disabled; embedded ASAR integrity and ASAR-only app loading enabled. RunAsNode
+  remains enabled for the native helper, as documented in [fuse limits](electron-fuses.md).
+- Includes the shared Settings password cooldown and compatible dependency updates.
+  Focused synthetic access-control, backup/recovery, navigation and packaging tests
+  passed during the preceding reviews. The full repository test suite was not run.
+- See [dependency review](dependency-packaging-review.md) for the remaining moderate
+  build-tool advisory. The installer remains unsigned.
+- Portable: `release/Secure Login Vault 1.0.82.exe` (113,023,112 bytes). It shares the approved packaged
+  application; final EXE extraction verification applies specifically to Setup.
+  Use Setup for browser helper installation.
+
+Superseded 1.0.81 package files were removed after successful build verification.
+
 ## Local 1.0.81 installer
 
 Built on 2026-11-20 with `npm.cmd run dist -- --publish never` for local testing only.
