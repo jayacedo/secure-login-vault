@@ -3678,7 +3678,12 @@ small.group-badge {
 .extension-setup-buttons { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
 .extension-setup-guide { min-width: 0; line-height: 1.6; }
 .extension-setup-guide ol { margin: 8px 0 14px; padding-left: 24px; }
-.extension-paired-list { flex-basis: 100%; width: 100%; list-style: none; margin: 8px 0 0; padding: 0; }
+.extension-paired-disclosure { flex-basis: 100%; width: 100%; min-width: 0; }
+.extension-paired-disclosure summary { cursor: pointer; padding: 12px 0; color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+.extension-paired-disclosure summary:focus-visible, .extension-paired-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.extension-paired-disclosure .paired-hide-label, .extension-paired-disclosure[open] .paired-show-label { display: none; }
+.extension-paired-disclosure[open] .paired-hide-label { display: inline; }
+.extension-paired-list { width: 100%; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; list-style: none; margin: 0; padding: 0 8px 0 0; }
 .extension-paired-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
 .extension-paired-list span { min-width: 0; }
 .extension-paired-list strong, .extension-paired-list small { display: block; }

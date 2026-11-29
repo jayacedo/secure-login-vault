@@ -3474,7 +3474,7 @@ async function openSettingsModal({ isCancelled = () => false } = {}) {
         </div>
           <div class="settings-row" id="extension-pair-row">
             <div class="settings-row-label">
-              <span class="settings-row-name">Paired Browsers</span>
+              <span class="settings-row-name">Paired Browsers <span id="extension-paired-count"></span></span>
               <span class="settings-row-hint" id="extension-pair-hint">Checking...</span>
             </div>
             <div class="settings-row-control extension-pair-buttons">
@@ -3486,7 +3486,10 @@ async function openSettingsModal({ isCancelled = () => false } = {}) {
               <span class="extension-pair-code" id="extension-pair-code" aria-label="Pairing code"></span>
               <span class="settings-row-hint" id="extension-pair-countdown"></span>
             </div>
-            <ul class="extension-paired-list" id="extension-paired-list" aria-label="Paired browsers"></ul>
+            <details class="extension-paired-disclosure" id="extension-paired-disclosure" hidden>
+              <summary><span class="paired-show-label">Show paired browsers</span><span class="paired-hide-label">Hide paired browsers</span></summary>
+              <ul class="extension-paired-list" id="extension-paired-list" aria-label="Paired browsers" tabindex="0"></ul>
+            </details>
           </div>
 
         <section class="settings-section"><h3 class="settings-section-title">Browser preferences</h3>
@@ -5067,11 +5070,20 @@ function setupExtensionPairing(overlay) {
   const cancelBtn = el("#extension-pair-cancel-btn");
   const unpairBtn = el("#extension-unpair-btn");
   const pairedList = el("#extension-paired-list");
+  const pairedDisclosure = el("#extension-paired-disclosure");
+  const pairedCount = el("#extension-paired-count");
+  let previousBrowserIds = null;
   let renderedBrowsers = "";
   function renderBrowsers(browsers) {
     const signature = JSON.stringify(browsers);
     if (signature === renderedBrowsers) return;
     renderedBrowsers = signature;
+    const addedBrowser = previousBrowserIds !== null && browsers.some(browser => !previousBrowserIds.has(browser.id));
+    previousBrowserIds = new Set(browsers.map(browser => browser.id));
+    pairedCount.textContent = `(${browsers.length})`;
+    pairedDisclosure.hidden = browsers.length === 0;
+    if (addedBrowser) pairedDisclosure.open = true;
+    if (!browsers.length) pairedDisclosure.open = false;
     pairedList.replaceChildren();
     for (const browser of browsers) {
       const item = document.createElement("li");
@@ -5105,7 +5117,6 @@ function setupExtensionPairing(overlay) {
       item.append(label, button);
       pairedList.append(item);
     }
-    pairedList.hidden = browsers.length === 0;
   }
 
   let expiresAt = 0;

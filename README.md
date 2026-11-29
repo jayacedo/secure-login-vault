@@ -1,5 +1,7 @@
 # Secure Login Vault
 
+**Source 1.0.84:** Settings > Browsers shows a pairing count and a collapsible paired-browser list with a bounded scroll area. Add browser stays outside the disclosure, and newly added pairings expand the list automatically. Showing or hiding the list does not change browser access. Built unpacked; latest local installer remains 1.0.83.
+
 **Desktop 1.0.83:** About now introduces the app, preserves custom branding and credits “Created by YajAce · Developed with AI assistance.” Help & setup and a license summary are available from the dialog. Included in the verified 1.0.83 installer for local testing only.
 
 **Desktop 1.0.82:** Settings password confirmation now shares the persisted unlock/export cooldown. Changing the master password, editing its hint and generating a recovery key cannot bypass the shared guessing budget. See the [focused access-control review](docs/access-control-review.md). Included in the verified 1.0.82 installer for local testing only.
