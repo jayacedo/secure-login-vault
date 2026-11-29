@@ -59,6 +59,29 @@ approved files as well as allowlist additions. Do not put secrets in source code
 The checks do not inspect the real vault to compare account values. They do not
 scan Git history, validate licensing or prove the application is free of bugs.
 
+## Local 1.0.85 installer
+
+Built on 2026-11-30 with `npm.cmd run dist -- --publish never` for local testing only.
+Neither app nor installer was launched, installed or published. No real account,
+vault, note, backup, browser profile or clipboard was accessed.
+
+- Setup: `release/Secure Login Vault Setup 1.0.85.exe` (126,057,499 bytes).
+- SHA-256: `dd1146ce38e107e4b3b4606b863eaeb613ad0db53be832347cbbe71ffe6be672`.
+- Source/resource and packaged-app checks passed. Final Setup extraction passed
+  with 130 outer payload files and 370 files inside `app.asar`.
+- Bundled Firefox 0.6.6 source comparison and pinned-XPI hash checks passed.
+- Extracted Electron fuse checks passed: Node options and inspector CLI disabled,
+  ASAR integrity and ASAR-only loading enabled. RunAsNode remains enabled for the
+  native helper as documented in [fuse limits](electron-fuses.md).
+- Includes the collapsible paired-browser list from 1.0.84 and compact Organization
+  layout from 1.0.85. Synthetic disclosure behavior checks, syntax checks and the
+  existing isolated dashboard resize/layout checks passed before packaging.
+- Portable: `release/Secure Login Vault 1.0.85.exe` (113,001,994 bytes). It shares the approved app;
+  final EXE extraction checks apply specifically to Setup.
+
+The installer remains unsigned, and the documented moderate build-tool advisory
+remains open. Superseded 1.0.83 package files were removed after build completion.
+
 ## Local 1.0.83 installer
 
 Built on 2026-11-29 with `npm.cmd run dist -- --publish never` for local testing only.

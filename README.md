@@ -1,8 +1,8 @@
 # Secure Login Vault
 
-**Source 1.0.85:** Organization settings uses compact Groups and Categories rows with right-aligned management buttons. Active Group and Apply sit together and wrap when needed. This is a layout-only change; assignments and filtering behavior are unchanged. Built unpacked; latest local installer remains 1.0.83.
+**Desktop 1.0.85:** Organization settings uses compact Groups and Categories rows with right-aligned management buttons. Active Group and Apply sit together and wrap when needed. This is a layout-only change; assignments and filtering behavior are unchanged. Included in the verified 1.0.85 installer for local testing only.
 
-**Source 1.0.84:** Settings > Browsers shows a pairing count and a collapsible paired-browser list with a bounded scroll area. Add browser stays outside the disclosure, and newly added pairings expand the list automatically. Showing or hiding the list does not change browser access. Built unpacked; latest local installer remains 1.0.83.
+**Source 1.0.84:** Settings > Browsers shows a pairing count and a collapsible paired-browser list with a bounded scroll area. Add browser stays outside the disclosure, and newly added pairings expand the list automatically. Showing or hiding the list does not change browser access. Included in the verified 1.0.85 installer.
 
 **Desktop 1.0.83:** About now introduces the app, preserves custom branding and credits “Created by YajAce · Developed with AI assistance.” Help & setup and a license summary are available from the dialog. Included in the verified 1.0.83 installer for local testing only.
 
